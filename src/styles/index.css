@@ -1,0 +1,194 @@
+/* ── Google Fonts — doit précéder tout le reste ─────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,800;1,800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Poppins:wght@300;400;500;600;700&family=Rajdhani:wght@600;700&family=Sora:wght@700;800&display=swap');
+
+/* ── Police locale : Ethnocentric ───────────────────────────────────────────── */
+@font-face {
+  font-family: 'Ethnocentric';
+  src: url('../assets/fonts/Ethnocentric-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ── Directives Tailwind ────────────────────────────────────────────────────── */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Base : réinitialisation et valeurs globales ────────────────────────────── */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply font-sans text-neutral-900 antialiased leading-relaxed;
+    background-color: #07101D;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-bold leading-tight;
+  }
+
+  h4,
+  h5,
+  h6 {
+    @apply font-sans font-semibold;
+  }
+
+  img,
+  video {
+    @apply block max-w-full;
+  }
+
+  a {
+    @apply transition-colors duration-200;
+  }
+
+  button {
+    @apply cursor-pointer;
+  }
+}
+
+/* ── Components : classes utilitaires réutilisables ─────────────────────────── */
+@layer components {
+  /* Conteneur centré responsive — largeur étendue pour limiter les marges */
+  .section-container {
+    @apply max-w-[110rem] mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Padding vertical standard des sections */
+  .section-padding {
+    @apply py-16 md:py-20 lg:py-24;
+  }
+
+  /* Texte code / valeurs techniques (kV, Ω…) */
+  .text-spec {
+    @apply font-mono text-sm font-medium tracking-tight;
+  }
+
+  /* Focus accessible réutilisable */
+  .focus-ring {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary;
+  }
+
+  /* Bouton Hero — dark frosted + hover électrique */
+  .btn-hero {
+    @apply inline-flex items-center justify-center px-8 py-5
+           bg-slate-700/70
+           text-white text-base font-semibold tracking-wide
+           rounded-xl border border-slate-500/40
+           transition-colors duration-300
+           focus-visible:outline-none focus-visible:ring-2
+           focus-visible:ring-electric/60 focus-visible:ring-offset-2
+           focus-visible:ring-offset-hero-bg;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Balayage lumineux au survol */
+  .btn-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      105deg,
+      transparent 30%,
+      rgba(168, 212, 255, 0.18) 50%,
+      transparent 70%
+    );
+    transform: translateX(-100%);
+    transition: none;
+  }
+
+  .btn-hero:hover::before {
+    animation: btn-electric-sweep 0.55s ease-in-out forwards;
+  }
+
+  .btn-hero:hover {
+    border-color: rgba(29, 114, 232, 0.65);
+    box-shadow:
+      0 0 10px rgba(29, 114, 232, 0.35),
+      0 0 28px rgba(29, 114, 232, 0.18),
+      inset 0 0 10px rgba(29, 114, 232, 0.08);
+    background-color: rgba(29, 114, 232, 0.18);
+  }
+}
+
+/* ── Utilities personnalisées ────────────────────────────────────────────────── */
+@layer utilities {
+  /* Fond Hero : dark navy + grille de points */
+  .bg-hero {
+    background-color: #07101D;
+    background-image: radial-gradient(circle, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  /* Halo bleu en haut à gauche — section ProductShowcase */
+  .bg-glow-left {
+    background: radial-gradient(
+      ellipse 52% 65% at 6% 22%,
+      rgba(29, 114, 232, 0.13) 0%,
+      transparent 65%
+    );
+  }
+
+  /* Halo bleu sur la droite — section Pillars */
+  .bg-glow-right {
+    background: radial-gradient(
+      ellipse 55% 80% at 92% 40%,
+      rgba(29, 114, 232, 0.11) 0%,
+      transparent 65%
+    );
+  }
+
+  /* Halo bleu électrique sur l'image gant */
+  .drop-shadow-electric {
+    filter: drop-shadow(0 0 32px rgba(29, 114, 232, 0.28));
+  }
+
+  /* Lévitation douce + halo pulsant — image produit ProductShowcase */
+  .glove-float {
+    animation: glove-float 4s ease-in-out infinite;
+  }
+}
+
+@keyframes btn-electric-sweep {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(200%); }
+}
+
+@keyframes glove-float {
+  0%, 100% {
+    transform: translateY(0px);
+    filter: drop-shadow(0 0 22px rgba(29, 114, 232, 0.20));
+  }
+  50% {
+    transform: translateY(-14px);
+    filter: drop-shadow(0 0 42px rgba(29, 114, 232, 0.45));
+  }
+}
+
+@keyframes impact-glow {
+  0%, 100% {
+    text-shadow:
+      0 0 12px rgba(29, 114, 232, 0.50),
+      0 0 28px rgba(29, 114, 232, 0.25);
+  }
+  50% {
+    text-shadow:
+      0 0 20px rgba(29, 114, 232, 0.90),
+      0 0 50px rgba(29, 114, 232, 0.55),
+      0 0 90px rgba(29, 114, 232, 0.25);
+  }
+}
+
